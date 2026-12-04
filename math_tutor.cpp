@@ -59,12 +59,6 @@ enum MathType {ADD=1, SUBTRACT, MULTIPLY, DIVIDE};
      return;
  } // End of DisplayProgramIntro
 
-void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) {
-    ofstream outFS;
-    outFS.open(FILE_NAME);
-    outFS << "1" << endl;
-    outFS.close();
-}
  /*********************************************************************
   * Get the use's name and welcomes the user
   * Params: n/a
@@ -340,3 +334,16 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
     return;
 } // End of DisplaySummaryReport
 
+void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) {
+     string userInput = "?";
+     userInput = askYesOrNoQuestion(userName + ", do you want to save your game?: ");
+     if (userInput == "y" or userInput == "Y"){
+         ofstream outFS;
+         outFS.open(FILE_NAME);
+         for (int i = 0; i <= allQuestions.size(); i++) {
+             outFS << allQuestions.at(i).at(0) << " " << allQuestions.at(i).at(1) << " " << allQuestions.at(i).at(2)
+             << " " << allQuestions.at(i).at(3) << " " << allQuestions.at(i).at(4) << " " << allQuestions.at(i).at(5);
+         }
+         outFS.close();
+     }//end of if userInput
+ }//end of SaveCurrentGame
