@@ -59,12 +59,12 @@ enum MathType {ADD=1, SUBTRACT, MULTIPLY, DIVIDE};
      return;
  } // End of DisplayProgramIntro
 
-void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions);
+void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) {
     ofstream outFS;
     outFS.open(FILE_NAME);
     outFS << "1" << endl;
     outFS.close();
-
+}
  /*********************************************************************
   * Get the use's name and welcomes the user
   * Params: n/a

@@ -21,6 +21,7 @@
 #include <ctime> //allows to use time() function for rand
 #include <vector> //allows vector functions
 #include <iomanip> //need for setw
+#include <ranges>
 
 #include "math_tutor.h" // header file with all the math tutor prototypes
 
@@ -41,6 +42,8 @@ int main() {
 
     DisplayProgramIntro();
     userName = GetUserName();
+
+
 
     //start of the do while main loop for each question
     do //while (userInput =="yes"||userInput =="y");
@@ -66,6 +69,8 @@ int main() {
     } while (userInput == "yes" || userInput == "y"); //end of do while loop
 
     DisplaySummaryReport(allQuestions);
+
+    SaveCurrentGame(userName, allQuestions);
 
     //display program closer message
     cout << "Way to go! Thanks for playing!" << endl;
