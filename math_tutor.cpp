@@ -240,14 +240,14 @@ void CheckForLevelChange(int &totalCorrect, int &totalIncorrect, int &mathLevel)
  * Params: the users name
  * Return: the user's Y or N input
  *********************************************************************/
- string AskToPlayAgain(string userName) {
+string AskYesOrNoQuestion(string question) {
      string userInput = "?";
 
     getline(cin, userInput); //clears the input buffer
 
      // loop to ask user for another question and gives error if input isn't yes=y/no=n
      while (true) {
-         cout << userName << " ,would you like another question (yes=y/no=n)" << endl;
+         cout << question << " (Y/N)" << endl;
          cin >> userInput;
 
          //loop to ignore case

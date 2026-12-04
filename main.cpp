@@ -61,7 +61,7 @@ int main() {
 
         CheckForLevelChange(totalCorrect, totalIncorrect, mathLevel);
 
-        userInput = AskToPlayAgain(userName);
+        userInput = AskYesOrNoQuestion(userName + ", do you want another question?");
 
     } while (userInput == "yes" || userInput == "y"); //end of do while loop
 
