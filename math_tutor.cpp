@@ -14,10 +14,13 @@
 #include <limits> //for user entering non numeric values
 #include <vector> //allows vector functions
 #include <iomanip> //need for setw
+#include <fstream>
+#include <stdexcept>
 
 using namespace std;
 
 // initialize constant variables
+const string FILE_NAME = "MathTutorData.txt";
 int const MAX_ATTEMPTS = 3;
 int const LEVEL_RANGE_CHANGE = 10; //based on level changing random left and right num
 
@@ -55,6 +58,12 @@ enum MathType {ADD=1, SUBTRACT, MULTIPLY, DIVIDE};
      cout << "*****************************************************************************" << endl;
      return;
  } // End of DisplayProgramIntro
+
+void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions);
+    ofstream outFS;
+    outFS.open(FILE_NAME);
+    outFS << "1" << endl;
+    outFS.close();
 
  /*********************************************************************
   * Get the use's name and welcomes the user
