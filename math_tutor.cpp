@@ -133,9 +133,8 @@ vector<int> GenerateRandomQuestion(int &mathLevel) {
 
         default:
             cout << "Invalid question type: " << mathType << endl;
-            cout << "Program ended with an error -1" << endl;
-            cout << "Please report this error to Derek and April!" << endl;
-            exit(-1); // end the program
+            cout << "Please report this error to Derek and Bryce!" << endl;
+            throw runtime_error("Invalid math type");
     } //end of switch
 
     // vector to store each part of the math question as an int
@@ -336,14 +335,25 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 
 void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) {
      string userInput = "?";
-     userInput = askYesOrNoQuestion(userName + ", do you want to save your game?: ");
+     userInput = AskYesOrNoQuestion(userName + ", do you want to save your game?: ");
      if (userInput == "y" or userInput == "Y"){
          ofstream outFS;
          outFS.open(FILE_NAME);
-         for (int i = 0; i <= allQuestions.size(); i++) {
-             outFS << allQuestions.at(i).at(0) << " " << allQuestions.at(i).at(1) << " " << allQuestions.at(i).at(2)
-             << " " << allQuestions.at(i).at(3) << " " << allQuestions.at(i).at(4) << " " << allQuestions.at(i).at(5);
+         if (!outFS.is_open()) {
+             throw runtime_error("Could not open file " + FILE_NAME);
+         }
+
+         for (int i = 0; i < allQuestions.size(); i++) {
+             outFS << allQuestions.at(i).at(0) << " "
+             << allQuestions.at(i).at(1) << " "
+             << allQuestions.at(i).at(2)
+             << " " << allQuestions.at(i).at(3) << " "
+             << allQuestions.at(i).at(4) << " "
+             << allQuestions.at(i).at(5) << endl;
          }
          outFS.close();
+         return;
      }//end of if userInput
+     cout << "Save game cancelled" << endl;
+     return;
  }//end of SaveCurrentGame

@@ -43,13 +43,20 @@ int main() {
     DisplayProgramIntro();
     userName = GetUserName();
 
-
-
     //start of the do while main loop for each question
     do //while (userInput =="yes"||userInput =="y");
     {
 
-        vector<int> currentQuestion = GenerateRandomQuestion(mathLevel);
+        vector<int> currentQuestion;
+
+        try {
+            currentQuestion = GenerateRandomQuestion(mathLevel);
+        } catch (runtime_error& e) {
+            cout << endl;
+            cout << e.what() << endl;
+            return -1;
+        }
+
 
         bool isCorrect = GiveThreeAttempts(userName, currentQuestion);
 
@@ -69,8 +76,12 @@ int main() {
     } while (userInput == "yes" || userInput == "y"); //end of do while loop
 
     DisplaySummaryReport(allQuestions);
-
-    SaveCurrentGame(userName, allQuestions);
+    try {
+        SaveCurrentGame(userName, allQuestions);
+    } catch (runtime_error& e) {
+        cout << endl;
+        cout << e.what() << endl;
+    }
 
     //display program closer message
     cout << "Way to go! Thanks for playing!" << endl;
