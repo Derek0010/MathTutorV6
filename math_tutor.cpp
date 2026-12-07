@@ -371,19 +371,24 @@ void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) 
 int LoadPreviousGame(string userName, vector<vector<int>> & allQuestions) {
      string userInput = "?";
      ifstream inFS;
+
      int mathLevel = 1;
      int leftNum = 0;
      int mathSymbol = 0;
      int rightNum = 0;
      int correctAnswer = 0;
      int attempts = 0; // variable to get # of attempts from 2D vector
+
+     int loaded_questions = 0;
+
      inFS.open(FILE_NAME);
+
      if (!inFS.is_open()) {
          cout << " Looks like you have never played the game before, good luck! "<< endl;
          return 1;
      }//end of if statement
 
-     userInput = AskYesOrNoQuestion(userName + ", do you want to load your previous game?: ");
+     userInput = AskYesOrNoQuestion(userName + ", do you want to load your previous game?");
      if (userInput == "n" or userInput == "N") {
          cout << " Cancelled Loading" << endl;
          return 1;
@@ -392,7 +397,17 @@ int LoadPreviousGame(string userName, vector<vector<int>> & allQuestions) {
 
      while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> attempts) {
          allQuestions.push_back({ mathLevel, leftNum, mathSymbol, rightNum, correctAnswer, attempts});
+         loaded_questions++;
+
      }//end of while loop
-     return mathLevel;
+
+     cout << "Successfully loaded " << loaded_questions << " questions."<< endl;
+
+     if (inFS.eof()) {
+         return mathLevel;
+     }
+     if (inFS.fail()) {
+         throw runtime_error("Bad data in file " + FILE_NAME);
+     }
  }//end of LoadPreviousGame
 
