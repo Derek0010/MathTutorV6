@@ -73,7 +73,7 @@ enum MathType {ADD=1, SUBTRACT, MULTIPLY, DIVIDE};
      getline(cin, userName);
 
      //welcoming user with full name
-     cout << "Welcome " << userName << ", are you ready for a simple math allQuestions?" << endl;
+     cout << "Welcome " << userName << ", are you ready for a simple math game?" << endl;
      cout << endl; //creating space between question and welcoming user
 
      return userName;
@@ -333,6 +333,11 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
     return;
 } // End of DisplaySummaryReport
 
+/*********************************************************************
+ * Asks the user if they'd like to save their game, and if so saves it to a file
+ * Params: userName, vector<vector<int>>, allQuestions
+ * Return: void
+ *********************************************************************/
 void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) {
      string userInput = "?";
      userInput = AskYesOrNoQuestion(userName + ", do you want to save your game?: ");
@@ -357,3 +362,37 @@ void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) 
      cout << "Save game cancelled" << endl;
      return;
  }//end of SaveCurrentGame
+
+/*********************************************************************
+ * Asks user if they'd like to load their previous game, and if so then loads it
+ * Params: userName, vector<vector<int>>, allQuestions
+ * Return: mathLevel
+ *********************************************************************/
+int LoadPreviousGame(string userName, vector<vector<int>> & allQuestions) {
+     string userInput = "?";
+     ifstream inFS;
+     int mathLevel = 1;
+     int leftNum = 0;
+     int mathSymbol = 0;
+     int rightNum = 0;
+     int correctAnswer = 0;
+     int attempts = 0; // variable to get # of attempts from 2D vector
+     inFS.open(FILE_NAME);
+     if (!inFS.is_open()) {
+         cout << " Looks like you have never played the game before, good luck! "<< endl;
+         return 1;
+     }//end of if statement
+
+     userInput = AskYesOrNoQuestion(userName + ", do you want to load your previous game?: ");
+     if (userInput == "n" or userInput == "N") {
+         cout << " Cancelled Loading" << endl;
+         return 1;
+     }//end of if statement
+    cout << "Loading game, please wait. " << endl;
+
+     while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> attempts) {
+         allQuestions.push_back({ mathLevel, leftNum, mathSymbol, rightNum, correctAnswer, attempts});
+     }//end of while loop
+     return mathLevel;
+ }//end of LoadPreviousGame
+

@@ -42,7 +42,7 @@ int main() {
 
     DisplayProgramIntro();
     userName = GetUserName();
-
+    mathLevel = LoadPreviousGame(userName, allQuestions);
     //start of the do while main loop for each question
     do //while (userInput =="yes"||userInput =="y");
     {
