@@ -1,4 +1,4 @@
-# Math Tutor V5
+# Math Tutor V6
 
 <b>Table of Content</b>
 - [Summary](#summary)
@@ -22,22 +22,24 @@ This is a Silly Simple Math Tutor for young children.
 - Displays a summary report including the user's level, question, how many
   attempts, and whether they answered incorrect
 - Displays total questions, total correct, total incorrect, and average correct
+- Asks user if they want to save their progress
+- If progress is saved, asks to load the progress at startup of game
 
 
 
 ## Maintainers
-[@aprilklein27](https://github.com/aprilklein27) April Klein
+[@brycekeller137](https://github.com/brycekeller137) Bryce Keller
 [@Derek0010](https://github.com/Derek0010) Derek Nelson
 
 ## New Concepts Used
-- Vectors
-- 2D Vectors
-- Push back
-- Setw
-- Setfill
+- Reading from a file
+- Writing to a file
+- Throwing errors
+- Try and catch
+- Handling errors
 
 
 ## Console Output Example
 ![Summary Report](assets/SummaryReport2.png)
 
-[Back to Top](#math-tutor-v1)
+[Back to Top](#math-tutor-v6)
