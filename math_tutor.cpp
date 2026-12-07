@@ -1,9 +1,9 @@
 /*
-*Program......: MathTutorV5
- *Programmer(s)..: April Klein and Derek Nelson
- *Date.........: 2026.11.20
+*Program......: MathTutorV6
+ *Programmer(s)..: Bryce Keller and Derek Nelson
+ *Date.........: 2026.12.6
  *Section......: 10:00 AM
- *GitHub Repo..: https://github.com/aprilklein27/MathTutorV5
+ *GitHub Repo..: https://github.com/Derek0010/MathTutorV6
  *Description..: All math tutor functions
  */
 
@@ -233,7 +233,7 @@ void CheckForLevelChange(int &totalCorrect, int &totalIncorrect, int &mathLevel)
 
 
         cout << "\tBummer you leveled down to " << mathLevel  << endl;
-        cout << "\tYour number range has increased to 1 - " << (mathLevel * LEVEL_RANGE_CHANGE) << "0"<< endl;
+        cout << "\tYour number range has decreased to 1 - " << (mathLevel * LEVEL_RANGE_CHANGE) << endl;
     }//end of leveling up or down if else
 }
 
@@ -341,7 +341,7 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) {
      string userInput = "?";
      userInput = AskYesOrNoQuestion(userName + ", do you want to save your game?: ");
-     if (userInput == "y" or userInput == "Y"){
+     if (userInput == "y" || userInput == "Y"){
          ofstream outFS;
          outFS.open(FILE_NAME);
          if (!outFS.is_open()) {
@@ -357,6 +357,8 @@ void SaveCurrentGame(string userName, const vector<vector<int>> & allQuestions) 
              << allQuestions.at(i).at(5) << endl;
          }
          outFS.close();
+         cout << allQuestions.size() << " questions saved to " << FILE_NAME << endl;
+         cout << "Game successfully saved" << endl;
          return;
      }//end of if userInput
      cout << "Save game cancelled" << endl;
@@ -401,13 +403,11 @@ int LoadPreviousGame(string userName, vector<vector<int>> & allQuestions) {
 
      }//end of while loop
 
-     cout << "Successfully loaded " << loaded_questions << " questions."<< endl;
-
-     if (inFS.eof()) {
-         return mathLevel;
-     }
-     if (inFS.fail()) {
+     if (!inFS.eof()) {
          throw runtime_error("Bad data in file " + FILE_NAME);
      }
+     inFS.close();
+     cout << loaded_questions << " questions loaded from " << FILE_NAME << endl;
+     return mathLevel;
  }//end of LoadPreviousGame
 

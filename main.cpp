@@ -1,9 +1,9 @@
  /*
- *Program......: MathTutorV5
- *Programmer(s)..: April Klein and Derek Nelson
- *Date.........: 2026.11.20
+ *Program......: MathTutorV6
+ *Programmer(s)..: Bryce Keller and Derek Nelson
+ *Date.........: 2026.12.6
  *Section......: 10:00 AM
- *GitHub Repo..: https://github.com/aprilklein27/MathTutorV5
+ *GitHub Repo..: https://github.com/Derek0010/MathTutorV6
  *Description..: This is a easy math tutor for children.
  *      * Welcome the user with their name from input
  *      * Ask a math question with random numbers and random operator
@@ -14,6 +14,7 @@
  *      * asks user if they would like to continue after each correct question or after no attempts left
  *      * Displays a report of each question, what level they were, and their attempts
  *      * Also displays total allQuestions, total correct/incorrect, and average
+ *      * Has saving and loading functionality to file MathTutorData.txt
  */
 
 #include <iostream> //allows for cin cout
