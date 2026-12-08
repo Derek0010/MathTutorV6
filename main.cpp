@@ -79,6 +79,8 @@ int main() {
 
         CheckForLevelChange(totalCorrect, totalIncorrect, mathLevel);
 
+        getline(cin, userInput); //clears the input buffer
+
         userInput = AskYesOrNoQuestion(userName + ", do you want another question?");
 
     } while (userInput == "yes" || userInput == "y"); //end of do while loop

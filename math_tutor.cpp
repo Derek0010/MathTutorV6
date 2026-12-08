@@ -245,8 +245,6 @@ void CheckForLevelChange(int &totalCorrect, int &totalIncorrect, int &mathLevel)
 string AskYesOrNoQuestion(string question) {
      string userInput = "?";
 
-    getline(cin, userInput); //clears the input buffer
-
      // loop to ask user for another question and gives error if input isn't yes=y/no=n
      while (true) {
          cout << question << " (Y/N)" << endl;
@@ -381,7 +379,7 @@ int LoadPreviousGame(string userName, vector<vector<int>> & allQuestions) {
      int correctAnswer = 0;
      int attempts = 0; // variable to get # of attempts from 2D vector
 
-     int loaded_questions = 0;
+     int loadedQuestions = 0;
 
      inFS.open(FILE_NAME);
 
@@ -399,7 +397,7 @@ int LoadPreviousGame(string userName, vector<vector<int>> & allQuestions) {
 
      while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> attempts) {
          allQuestions.push_back({ mathLevel, leftNum, mathSymbol, rightNum, correctAnswer, attempts});
-         loaded_questions++;
+         loadedQuestions++;
 
      }//end of while loop
 
@@ -407,7 +405,7 @@ int LoadPreviousGame(string userName, vector<vector<int>> & allQuestions) {
          throw runtime_error("Bad data in file " + FILE_NAME);
      }
      inFS.close();
-     cout << loaded_questions << " questions loaded from " << FILE_NAME << endl;
+     cout << loadedQuestions << " question(s) loaded from " << FILE_NAME << endl;
      return mathLevel;
  }//end of LoadPreviousGame
 

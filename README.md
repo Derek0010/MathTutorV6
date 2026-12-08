@@ -5,6 +5,11 @@
 - [Maintainers](#maintainers)
 - [New Concepts Used](#new-concepts-used)
 - [Console Output Example](#console-output-examples)
+    - [Saving and Loading a Game](#saving-and-loading-a-game)
+    - [Not Saving and loading a Game](#not-saving-and-loading-a-game)
+    - [If New Player](#if-new-player)
+    - [Error handling Bad Data](#error-handling-bad-data)
+    - [Error Handling Read Only File](#error-handling-read-only-file)
 
 
 ## Summary
@@ -40,6 +45,15 @@ This is a Silly Simple Math Tutor for young children.
 
 
 ## Console Output Example
-![Summary Report](assets/SummaryReport2.png)
+## Saving and Loading a Game
+![LoadPrebiousGame](Assets/LoadPreviousGame.png)
+## Not Saving and loading a Game
+![NotLoadingGame](Assets/NotLoadingGame.png)
+## If New Player
+![NeberPlayed](Assets/NeverPlayed.png)
+## Error handling Bad Data
+![ErrorHandlingNadData](Assets/BadDataInFile.png)
+## Error Handling Read Only File
+! ![ErrorHandlingReadOnlyFile](Assets/ReadOnlyFile.png)
 
 [Back to Top](#math-tutor-v6)
